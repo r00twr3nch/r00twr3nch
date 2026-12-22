@@ -1,81 +1,62 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { cards } from "./cards.mjs";
-import { n, random, sans, serif, sky, svg, themes, twinkleCss } from "./theme.mjs";
+import { writeFileSync } from "node:fs";
+import { loadFont } from "./font.mjs";
 
-const out = new URL("../assets/", import.meta.url);
-mkdirSync(out, { recursive: true });
-const save = (name, content) => writeFileSync(new URL(name, out), content);
+const [display, text] = process.argv.slice(2);
+if (!display || !text) throw new Error("Usage: node scripts/build.mjs <DelaGothicOne.ttf> <Onest-SemiBold.ttf>");
+const D = loadFont(display);
+const T = loadFont(text);
 
-const delphinus = [[0.784, 0.92], [0.597, 0.347], [0.509, 0.118], [0.216, 0.08], [0.349, 0.264]].map(([x, y]) => [n(560 + x * 250), n(48 + y * 230)]);
-const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]];
+const navy = "#161a4a";
+const red = "#d92b1c";
+const fit = (s, width) => (100 * width) / D.line(s, 0, 0, 100).end;
+const hang = (delay) => `.hang{animation:hang .9s cubic-bezier(.2,.7,.2,1) ${delay}s both}@keyframes hang{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}`;
+const still = `@media (prefers-reduced-motion:reduce){*{animation:none!important}.drop{display:none}}`;
+const save = (name, width, height, label, css, body) =>
+  writeFileSync(new URL(`../assets/${name}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${label}"><style>${css}${still}</style>${body}</svg>\n`);
 
-const banner = (t) => {
-  const rng = random(21);
-  const [cx, cy] = [680, 150];
-  const css = `${twinkleCss}
-.l{stroke-dasharray:1;animation:draw 1.1s ease-in-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.s{animation:pop .7s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.5)}to{transform:scale(1)}}
-.h{animation:halo 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes halo{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:.3;transform:scale(1.35)}}
-.r{transform-origin:${cx}px ${cy}px;animation:turn 180s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
-.m{opacity:0;animation:met 11s linear infinite}@keyframes met{0%,60%{transform:translate(0,0);opacity:0}61%{opacity:1}67%{transform:translate(-300px,130px);opacity:0}100%{transform:translate(-300px,130px);opacity:0}}`;
-  const ticks = Array.from({ length: 72 }, (_, i) => {
-    const a = (i * Math.PI) / 36;
-    const inner = i % 6 ? 186 : 180;
-    return `M${n(cx + Math.cos(a) * inner)} ${n(cy + Math.sin(a) * inner)}L${n(cx + Math.cos(a) * 192)} ${n(cy + Math.sin(a) * 192)}`;
-  }).join("");
-  const spokes = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    return `M${n(cx + Math.cos(a) * 60)} ${n(cy + Math.sin(a) * 60)}L${n(cx + Math.cos(a) * 180)} ${n(cy + Math.sin(a) * 180)}`;
-  }).join("");
-  const lines = links.map(([a, b], i) => `<path class="l" pathLength="1" style="animation-delay:${n(0.5 + i * 0.55)}s" d="M${delphinus[a].join(" ")}L${delphinus[b].join(" ")}"/>`).join("");
-  const stars = delphinus.map(([x, y], i) => `<circle class="h" cx="${x}" cy="${y}" r="13" fill="${t.gold}" opacity=".16" style="animation-delay:-${i}s"/><circle class="s" cx="${x}" cy="${y}" r="${[4, 5, 5.5, 5, 4.5][i]}" fill="${t.gold}" style="animation-delay:${n(0.3 + i * 0.5)}s"/>`).join("");
-  const body = `<defs><radialGradient id="g" cx=".8" cy=".45" r=".8"><stop offset="0" stop-color="${t.bg2}"/><stop offset="1" stop-color="${t.bg}"/></radialGradient><linearGradient id="tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.gold}" stop-opacity="0"/><stop offset="1" stop-color="${t.gold}"/></linearGradient><clipPath id="c"><rect width="860" height="310" rx="14"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="860" height="310" fill="url(#g)"/>
-${sky(rng, 150, 860, 310, t.star, (x, y) => (x < 510 && y > 85 && y < 270 ? 0.3 : 1))}
-<g class="r" fill="none" stroke="${t.line}" stroke-opacity="${t.faint}"><circle cx="${cx}" cy="${cy}" r="60"/><circle cx="${cx}" cy="${cy}" r="120"/><circle cx="${cx}" cy="${cy}" r="180"/><circle cx="${cx}" cy="${cy}" r="192"/><path d="${ticks}${spokes}"/></g>
-<g class="motion"><path class="m" d="M330 4L274 28" stroke="url(#tail)" stroke-width="2" stroke-linecap="round"/><path class="m" style="animation-delay:-5s" d="M870 40L814 64" stroke="url(#tail)" stroke-width="2" stroke-linecap="round"/></g>
-<g stroke="${t.gold}" stroke-width="1.4" stroke-opacity=".8" fill="none">${lines}</g>${stars}
-<text ${serif} x="${delphinus[1][0] + 20}" y="${delphinus[1][1] + 6}" font-size="17" font-style="italic" fill="${t.muted}">Delphinus</text>
-<text ${serif} x="44" y="146" font-size="50" letter-spacing="-1" fill="${t.ink}">Yunus Emre Durak</text>
-<text ${sans} x="46" y="186" font-size="21" fill="${t.ink}">Software Engineer</text>
-<text ${sans} x="46" y="214" font-size="18" fill="${t.muted}">AI engineering and information security</text>
-<text ${serif} x="46" y="262" font-size="18" font-style="italic" fill="${t.gold}">Her yunus yeryüzünde değildir.</text>
-<rect x=".5" y=".5" width="859" height="309" rx="13.5" fill="none" stroke="${t.line}" stroke-opacity="${t.faint}"/></g>`;
-  return svg(860, 310, "Yunus Emre Durak, Software Engineer: AI engineering and information security", css, body);
+const size = fit("YUNUS EMRE", 780);
+save("name", 860, 296, "Yunus Emre Durak, software engineer. AI, backend, security.", hang(0), `<rect width="860" height="296" fill="#8fb5ad"/>
+<g class="hang"><rect x="16" y="16" width="828" height="264" fill="#fff"/>
+<path d="M430 16V280" stroke="${navy}" stroke-opacity=".1"/><path d="M16 148H844" stroke="${navy}" stroke-opacity=".08"/>
+${D.path("YUNUS EMRE", 38, 128, size, navy)}${D.path("DURAK", 38, 244, size, red)}
+${T.path("Software engineer", 480, 206, 32, navy)}${T.path("AI, backend, security", 480, 243, 27, navy)}</g>`);
+
+const ricochet = {
+  css: `.ball{animation:ball 8s linear 2s infinite}@keyframes ball{0%,50%{transform:translate(0,0);opacity:1}53%{transform:translate(0,0);opacity:0}54%{transform:translate(-20px,104px);opacity:0}58%{transform:translate(-20px,104px);opacity:1}74%{transform:translate(76px,46px)}87%,100%{transform:translate(0,0);opacity:1}}
+.trail{stroke-dasharray:1 2;animation:trail 8s linear 2s infinite}@keyframes trail{0%,50%{stroke-dashoffset:0;opacity:1}53%{stroke-dashoffset:0;opacity:0}54%,58%{stroke-dashoffset:1;opacity:0}58.1%{opacity:1}74%{stroke-dashoffset:.443}87%,100%{stroke-dashoffset:0;opacity:1}}
+.wall{animation:wall 8s linear 2s infinite}@keyframes wall{0%,50%{stroke:#2fe6f5}54%,74%{stroke:#4b3f9e}75%,100%{stroke:#2fe6f5}}
+.cube{transform-box:fill-box;transform-origin:center;animation:cube 8s ease-out 2s infinite}@keyframes cube{0%,86%{transform:scale(1)}89%{transform:scale(1.35)}94%,100%{transform:scale(1)}}`,
+  art: `<g fill="none" stroke="#2fe6f5" stroke-linecap="round" stroke-linejoin="round"><path class="trail" pathLength="1" stroke-width="14" d="M42 166L138 108L62 62"/><path class="wall" stroke-width="22" d="M166 50V172"/></g><g transform="rotate(20 32 36)"><rect class="cube" x="18" y="22" width="28" height="28" fill="#ffc21a"/></g><circle class="ball" cx="62" cy="62" r="17" fill="#ff2ba6"/>`
 };
 
-const card = (t, item) => {
-  const body = `<defs><clipPath id="c"><rect width="420" height="276" rx="12"/></clipPath><clipPath id="a"><rect width="420" height="160"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="420" height="276" fill="${t.bg}"/><g clip-path="url(#a)" ${sans}>${item.art.body}</g>
-<text ${serif} x="20" y="194" font-size="24" fill="${t.ink}">${item.title}</text>
-<text ${sans} font-size="15" fill="${t.muted}"><tspan x="20" y="217">${item.text[0]}</tspan><tspan x="20" y="236">${item.text[1]}</tspan></text>
-<text ${sans} x="20" y="261" font-size="14" fill="${t.gold}">${item.tech}</text></g>
-<rect x=".5" y=".5" width="419" height="275" rx="11.5" fill="none" stroke="${t.line}" stroke-opacity="${t.faint}"/>`;
-  return svg(420, 276, `${item.title}: ${item.text.join(" ")}`, item.art.css, body);
+const buzdoku = {
+  css: `.melt{transform-box:fill-box;transform-origin:50% 0;animation:melt 5s ease-in-out 1.6s infinite}@keyframes melt{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
+.drop{animation:drop 5s cubic-bezier(.5,0,.9,.6) 1.6s infinite both}@keyframes drop{0%,2%{transform:translateY(-14px);opacity:0}4%{transform:translateY(-6px);opacity:1}18%{transform:translateY(34px);opacity:1}19%,100%{transform:translateY(34px);opacity:0}}`,
+  art: `<g transform="translate(20 4) scale(.8)"><path d="M38 28h129v106h-129z" fill="#fff"/><path class="melt" d="M38 133h129v7q0 26-14 26t-14-18q-4-10-10 0v28q0 14-12 14t-12-14v-24q-6-10-12 0t-14 10-12-10q-8-10-14 6t-14 0z" fill="#fff"/>${D.path("9", 102.5, 126, 118, "#1f5f94", 0, 0.5)}</g><circle class="drop" cx="113.6" cy="156" r="6" fill="#fff"/>`
 };
 
-const groups = [
-  { name: "Backend", nodes: [["C#", 58, 88], [".NET", 132, 140], ["PostgreSQL", 214, 84], ["MongoDB", 196, 206], ["REST", 66, 212]], links: [[0, 1], [1, 2], [1, 3], [1, 4]] },
-  { name: "Apps", nodes: [["TypeScript", 356, 92], ["React", 442, 146], ["Socket.IO", 520, 84], ["Flutter", 388, 214], ["Dart", 498, 208]], links: [[0, 1], [1, 2], [0, 3], [3, 4]] },
-  { name: "AI and security", nodes: [["Python", 634, 86], ["RAG", 716, 132], ["Linux", 800, 86], ["Pentest", 790, 206], ["SIEM", 660, 212]], links: [[0, 1], [1, 2], [2, 3], [3, 4]] }
+const heads = [[46, 72], [102, 72], [158, 72], [46, 132], [158, 132]];
+const sinyal = {
+  css: `.ring{animation:ring 9s step-end 2s infinite}@keyframes ring{0%{transform:translate(0,0)}50%{transform:translate(-56px,-60px)}58%{transform:translate(56px,-60px)}66%{transform:translate(-56px,0)}74%{transform:translate(0,-60px)}82%{transform:translate(56px,0)}90%,100%{transform:translate(0,0)}}
+.spy{animation:spy 9s step-end 2s infinite}@keyframes spy{0%{fill:${red}}50%{fill:${navy}}91%,100%{fill:${red}}}`,
+  art: `<g fill="${navy}">${heads.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20"/>`).join("")}</g><circle class="spy" cx="102" cy="132" r="20" fill="${red}"/><circle class="ring" cx="102" cy="132" r="26.5" fill="none" stroke="${red}" stroke-width="5"/>`
+};
+
+const kiraathane = {
+  css: `.spoon{transform-origin:102px 104px;animation:spoon 6s ease-in-out 2s infinite}@keyframes spoon{0%,50%,100%{transform:rotate(0)}58%,74%{transform:rotate(-24deg)}66%,82%{transform:rotate(16deg)}}`,
+  art: `<circle cx="102" cy="104" r="80" fill="#fff3dc"/><circle cx="102" cy="104" r="68" fill="none" stroke="${red}" stroke-width="7"/><rect x="42" y="58" width="19" height="19" fill="#fff" stroke="#0b6b4f" stroke-width="2" transform="rotate(-18 51 67)"/><circle cx="102" cy="104" r="42" fill="#a52f16" stroke="#fff" stroke-width="5"/><path class="spoon" d="M110 112L170 172" stroke="#c9ccd6" stroke-width="8" stroke-linecap="round"/>`
+};
+
+const posters = [
+  ["ricochet-ink", "Ricochet Ink", "RICOCHET", "INK", "#19124f", "#fff", ricochet],
+  ["buzdoku", "Buzdoku", "BUZ", "DOKU", "#86d2f2", navy, buzdoku],
+  ["sinyal", "Sinyal", "SİNYAL", "", "#ffc21a", navy, sinyal],
+  ["kiraathane-tactics", "Kıraathane Tactics", "KIRAATHANE", "TACTICS", "#0b6b4f", "#fff3dc", kiraathane]
 ];
 
-const stack = (t) => {
-  const css = `${twinkleCss}.p{stroke-dasharray:.12 1.4;animation:run 6s linear infinite}@keyframes run{from{stroke-dashoffset:.12}to{stroke-dashoffset:-1.4}}
-.h{animation:halo 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes halo{0%,100%{opacity:.1}50%{opacity:.32}}`;
-  const figures = groups.map((g, k) => {
-    const paths = g.links.map(([a, b]) => `M${g.nodes[a][1]} ${g.nodes[a][2]}L${g.nodes[b][1]} ${g.nodes[b][2]}`);
-    return `<text ${serif} x="${[136, 438, 716][k]}" y="40" text-anchor="middle" font-size="20" font-style="italic" fill="${t.gold}">${g.name}</text>
-<g stroke="${t.line}" stroke-opacity=".32" stroke-width="1.2">${paths.map((d) => `<path d="${d}"/>`).join("")}</g>
-<g class="motion" stroke="${t.gold}" stroke-width="2" stroke-linecap="round">${paths.map((d, i) => `<path class="p" pathLength="1" d="${d}" style="animation-delay:-${n(i * 1.3 + k * 0.7)}s"/>`).join("")}</g>
-${g.nodes.map(([label, x, y], i) => `<circle class="h" cx="${x}" cy="${y}" r="11" fill="${t.gold}" opacity=".15" style="animation-delay:-${i * 0.9}s"/><circle cx="${x}" cy="${y}" r="4.5" fill="${t.gold}"/><text ${sans} x="${x}" y="${y + 27}" text-anchor="middle" font-size="16" fill="${t.ink}" stroke="${t.bg}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${label}</text>`).join("")}`;
-  }).join("");
-  const body = `<rect x=".5" y=".5" width="859" height="259" rx="13.5" fill="${t.bg}" stroke="${t.line}" stroke-opacity="${t.faint}"/>${sky(random(8), 70, 860, 260, t.star, () => 0.6)}${figures}`;
-  return svg(860, 260, groups.map((g) => `${g.name}: ${g.nodes.map(([l]) => l).join(", ")}`).join(". "), css, body);
-};
-
-for (const [name, t] of Object.entries(themes)) {
-  save(`banner-${name}.svg`, banner(t));
-  save(`stack-${name}.svg`, stack(t));
-  for (const item of cards) save(`${item.file}-${name}.svg`, card(t, item));
-}
+posters.forEach(([file, label, first, second, ground, ink, { css, art }], i) => {
+  const a = Math.min(fit(first, 177), 60);
+  const b = second ? Math.min(fit(second, 177), 60) : 0;
+  const base = 278;
+  save(file, 205, 292, label, hang(0.3 + i * 0.12) + css, `<g class="hang"><rect width="205" height="292" fill="${ground}"/>${art}${D.path(first, 14, second ? base - b * 0.86 - 8 : base, a, ink)}${second ? D.path(second, 14, base, b, ink) : ""}</g>`);
+});
