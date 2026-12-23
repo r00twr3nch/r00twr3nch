@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity.svg
-          git diff --cached --quiet || (git commit -m "Update activity sky" && git push)
+          git add assets/activity-dark.svg assets/activity-light.svg
+          git diff --cached --quiet || (git commit -m "Update activity calendar" && git push)

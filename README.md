@@ -18,12 +18,15 @@ I work across AI, backend development and information security. I graduated in S
 - **[Sinyal](https://github.com/r00twr3nch/sinyal)** is a real-time party game where one player has a secret task and the rest try to spot them. TypeScript, React, Socket.IO.
 - **[Kıraathane Tactics](https://github.com/r00twr3nch/kiraathane-tactics)** is a turn-based tile game on a 5×5 coffeehouse table. C# and .NET 10.
 
-### Activity
-
-<img src="assets/activity.svg" alt="A pixel dolphin leaps across the night sky and lights up a star for every active day of the last year" width="100%">
-
-Yunus means dolphin in Turkish. This one swims through my last year, one star for each day with a contribution.
-
 ### Türkçe
 
 Yapay zekâ, backend geliştirme ve bilgi güvenliği alanlarında çalışan bir yazılım mühendisiyim. Bir sistemi kurmak ile onu çözmeyi aynı işin iki ucu sayıyorum. Yazılarım ve özgeçmişim [yunusemredurak.com.tr](https://yunusemredurak.com.tr) adresinde.
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" alt="Contribution calendar for the last year. A pixel dolphin leaps through it and colours in every active day." width="100%">
+</picture>
+
+Yunus means dolphin in Turkish.
