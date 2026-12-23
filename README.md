@@ -1,22 +1,28 @@
-<img src="assets/name.svg" alt="Yunus Emre Durak, software engineer. AI, backend, security." width="100%">
+<a href="https://yunusemredurak.com.tr"><img src="assets/sky.svg" alt="Pixel art of Yunus Emre Durak on a rooftop at night with a laptop, under the constellation Delphinus. Software engineer: AI, backend, security." width="100%"></a>
 
 I work across AI, backend development and information security. I graduated in Software Engineering from Yaşar University in 2026 and spent the first half of that year at xAI as an AI Tutor, evaluating language model output. Before that I built REST APIs and databases as an intern at Tostbang Teknoloji.
 
 [Website](https://yunusemredurak.com.tr) · [LinkedIn](https://linkedin.com/in/yunus-emre-durak) · [TryHackMe](https://tryhackme.com/p/wr3nchh)
 
-### Things I have made
+### Projects in orbit
 
 <p align="center">
-  <a href="https://github.com/r00twr3nch/ricochetink-site"><img src="assets/ricochet-ink.svg" alt="Ricochet Ink poster" width="24%"></a>
-  <a href="https://github.com/r00twr3nch/buzdoku"><img src="assets/buzdoku.svg" alt="Buzdoku poster" width="24%"></a>
-  <a href="https://github.com/r00twr3nch/sinyal"><img src="assets/sinyal.svg" alt="Sinyal poster" width="24%"></a>
-  <a href="https://github.com/r00twr3nch/kiraathane-tactics"><img src="assets/kiraathane-tactics.svg" alt="Kıraathane Tactics poster" width="24%"></a>
+  <a href="https://github.com/Synapsis-Bitirme-Projesi/Synapsis"><img src="assets/synapsis.svg" alt="Synapsis" width="49%"></a>
+  <a href="https://github.com/r00twr3nch/buzdoku"><img src="assets/buzdoku.svg" alt="Buzdoku" width="49%"></a>
+  <a href="https://github.com/r00twr3nch/sinyal"><img src="assets/sinyal.svg" alt="Sinyal" width="49%"></a>
+  <a href="https://github.com/r00twr3nch/kiraathane-tactics"><img src="assets/kiraathane-tactics.svg" alt="Kıraathane Tactics" width="49%"></a>
 </p>
 
-- **[Ricochet Ink](https://github.com/r00twr3nch/ricochetink-site)** is a physics puzzle where every wall the ball touches takes its colour. Built in Flutter without a game engine.
+- **[Synapsis](https://github.com/Synapsis-Bitirme-Projesi/Synapsis)** is an academic planner that puts schedules, tasks, notes and an AI study assistant in one workspace. My graduation project with two teammates; I built the frontend architecture, dashboard, calendar, assistant UI and whiteboard. Next.js, Node.js, PostgreSQL.
 - **[Buzdoku](https://github.com/r00twr3nch/buzdoku)** is sudoku on ice: close the row before your digits melt. One HTML file, [playable in the browser](https://r00twr3nch.github.io/buzdoku/).
 - **[Sinyal](https://github.com/r00twr3nch/sinyal)** is a real-time party game where one player has a secret task and the rest try to spot them. TypeScript, React, Socket.IO.
 - **[Kıraathane Tactics](https://github.com/r00twr3nch/kiraathane-tactics)** is a turn-based tile game on a 5×5 coffeehouse table. C# and .NET 10.
+
+### Activity
+
+<img src="assets/activity.svg" alt="A pixel dolphin leaps across the night sky and lights up a star for every active day of the last year" width="100%">
+
+Yunus means dolphin in Turkish. This one swims through my last year, one star for each day with a contribution.
 
 ### Türkçe
 
