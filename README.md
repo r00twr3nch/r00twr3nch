@@ -7,16 +7,27 @@ I work across AI, backend development and information security. I graduated in S
 ### Projects in orbit
 
 <p align="center">
+  <a href="https://github.com/r00twr3nch/everybyte"><img src="assets/everybyte.svg" alt="everybyte" width="49%"></a>
   <a href="https://github.com/Synapsis-Bitirme-Projesi/Synapsis"><img src="assets/synapsis.svg" alt="Synapsis" width="49%"></a>
+  <a href="https://github.com/r00twr3nch/o-anin-gogu"><img src="assets/o-anin-gogu.svg" alt="O Anın Göğü" width="49%"></a>
+  <a href="https://github.com/r00twr3nch/boran"><img src="assets/boran.svg" alt="Boran" width="49%"></a>
   <a href="https://github.com/r00twr3nch/buzdoku"><img src="assets/buzdoku.svg" alt="Buzdoku" width="49%"></a>
-  <a href="https://github.com/r00twr3nch/sinyal"><img src="assets/sinyal.svg" alt="Sinyal" width="49%"></a>
-  <a href="https://github.com/r00twr3nch/kiraathane-tactics"><img src="assets/kiraathane-tactics.svg" alt="Kıraathane Tactics" width="49%"></a>
+  <a href="#on-the-drawing-board"><img src="assets/planned.svg" alt="Planned: dekont, hakem and nobet" width="49%"></a>
 </p>
 
+- **[everybyte](https://github.com/r00twr3nch/everybyte)** shows every byte that moves after you press Enter. It records a real page load with a DNS, TLS 1.3 and HTTP client written from scratch and explains it step by step. JavaScript, no runtime dependencies. [Open the player](https://r00twr3nch.github.io/everybyte/).
 - **[Synapsis](https://github.com/Synapsis-Bitirme-Projesi/Synapsis)** is an academic planner that puts schedules, tasks, notes and an AI study assistant in one workspace. My graduation project with two teammates; I built the frontend architecture, dashboard, calendar, assistant UI and whiteboard. Next.js, Node.js, PostgreSQL.
+- **[O Anın Göğü](https://github.com/r00twr3nch/o-anin-gogu)** computes the sky above any place at any moment and draws it as a print-ready poster, entirely in the browser. TypeScript. [Draw your own sky](https://r00twr3nch.github.io/o-anin-gogu/).
+- **[Boran](https://github.com/r00twr3nch/boran)** is a 3D flying game set in 1960s Diyarbakır. You are a pigeon gathering the verses of a forgotten song. TypeScript, Three.js. [Play it in the browser](https://r00twr3nch.github.io/boran/).
 - **[Buzdoku](https://github.com/r00twr3nch/buzdoku)** is sudoku on ice: close the row before your digits melt. One HTML file, [playable in the browser](https://r00twr3nch.github.io/buzdoku/).
-- **[Sinyal](https://github.com/r00twr3nch/sinyal)** is a real-time party game where one player has a secret task and the rest try to spot them. TypeScript, React, Socket.IO.
-- **[Kıraathane Tactics](https://github.com/r00twr3nch/kiraathane-tactics)** is a turn-based tile game on a 5×5 coffeehouse table. C# and .NET 10.
+
+### On the drawing board
+
+The designs are written, the code is not.
+
+- **[dekont](https://github.com/r00twr3nch/dekont)** will test payment webhooks with duplicate, reordered and tampered events. TypeScript.
+- **[hakem](https://github.com/r00twr3nch/hakem)** will measure whether a change to a prompt, model or RAG step really made the answers better. Python.
+- **[nobet](https://github.com/r00twr3nch/nobet)** will be a PostgreSQL job queue for .NET, tested by killing its workers. C#.
 
 ### Türkçe
 

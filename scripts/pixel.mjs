@@ -18,6 +18,9 @@ export const shade = (ramp, value, x, y) => {
   return ramp[Math.min(ramp.length - 1, base + (v - base > threshold(x, y) ? 1 : 0))];
 };
 
+const marks = { İ: ["I", [[1, -2]]], Ö: ["O", [[1, -2], [3, -2]]], Ü: ["U", [[1, -2], [3, -2]]], Ğ: ["G", [[1, -3], [3, -3], [2, -2]]] };
+const plain = (char) => marks[char]?.[0] ?? char;
+
 export class Layer {
   cells = new Map();
   set(x, y, color) {
@@ -42,9 +45,9 @@ export class Layer {
   text(string, x, y, color) {
     for (const char of string) {
       if (char === " ") { x += 4; continue; }
-      const glyph = font[char === "İ" ? "I" : char];
+      const glyph = font[plain(char)];
       glyph.forEach((bits, i) => { for (let j = 0; j < 7; j++) if (bits & (1 << j)) this.set(x + i, y + j, color); });
-      if (char === "İ") this.set(x + 1, y - 2, color);
+      (marks[char]?.[1] ?? []).forEach(([i, j]) => this.set(x + i, y + j, color));
       x += glyph.length + 1;
     }
     return this;
@@ -64,7 +67,7 @@ export class Layer {
   }
 }
 
-export const measure = (string) => [...string].reduce((w, c) => w + (c === " " ? 4 : font[c === "İ" ? "I" : c].length + 1), -1);
+export const measure = (string) => [...string].reduce((w, c) => w + (c === " " ? 4 : font[plain(c)].length + 1), -1);
 
 const raw = "A7E1111117EB7F49494936C3E41414122D7F4141221CE7F49494941F7F09090901G3E4149497AH7F0808087FI41417F4141J2040413F01K7F08142241L7F40404040M7F020C027FN7F0408107FO3E4141413EP7F09090906R7F09192946S4649494931T01017F0101U3F4040403FV1F2040201FW3F4038403FX6314081463Y0708700807Z6151494543";
 const font = {};
